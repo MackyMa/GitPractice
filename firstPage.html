@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<body>
+    <script>
+        class Actor {
+            constructor(x,y) {
+            this.x = x;
+            this.y = y;
+
+            }
+            move (horizontal,vertical) {
+                this.x += horizontal;
+                this.y += vertical;
+            }
+            distanceTo(otherActor) {
+                let dx = this.x - otherActor.x;
+                let dy = this.y - otherActor.y;
+                //return Math.sqrt(dx * dx + dy * dy);
+                let distance = Math.sqrt
+                    (Math.pow(dx,2) + Math.pow(dy,2));
+                return distance;
+            }
+        }
+
+        class Player extends Actor {
+            constructor(name, x, y) {
+                super(x,y);
+                this.HP = 100; 
+            }
+        }
+
+        class Enemy extends Actor {
+            attack (player) {
+                console.log("Enemy is attacking!");
+                if (this.distanceTo(player) < 4) {
+                    player.HP -= 10;
+                    return true;
+                } else {
+                    return false;
+                }
+            }
+        }
+
+        class Follower extends Actor {
+            constructor(x,y,player) {
+                super(x,y);
+                this.player = player;
+            }
+            follow(){
+                const dx = this.player.x - this.x;
+                const dy = this.player.y - this.y;
+                const stepX = Math.sign(dx);
+                const stepY = Math.sign(dy);
+                this.move(stepX, stepY);
+            }   
+        }
+
+        const player = new Player("Hero", 2, 4);
+        const follower = new Follower(0,0, player);
+
+        console.log(`Player position: (${player.x}, ${player.y})`);
+        console.log(`Follower position: (${follower.x}, ${follower.y})`);
+
+        follower.follow();
+        console.log(`Follower moved to: (${follower.x}, ${follower.y})`);
+        follower.follow();
+        console.log(`Follower moved to: (${follower.x}, ${follower.y})`);
+        follower.follow();
+        console.log(`Follower moved to: (${follower.x}, ${follower.y})`);
+
+    </script>
+</body>
+</html>
